@@ -1,0 +1,11 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+.app { max-width: 800px; margin: 0 auto; padding: 32px 20px; }
+header { margin-bottom: 32px; }
+header h1 { font-size: 1.8rem; }
+header p { color: #64748b; margin-top: 4px; }
+textarea, input { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.95rem; }
+button { background: #2563eb; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+.code-preview { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; margin-top: 16px; overflow-x: auto; font-size: 0.85rem; }
+.error { color: #ef4444; margin-top: 8px; }

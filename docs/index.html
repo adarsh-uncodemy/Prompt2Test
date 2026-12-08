@@ -1,0 +1,2136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt2Test – Natural Language to Playwright Tests</title>
+    <meta
+      name="description"
+      content="Convert plain-English instructions into Playwright scripts. Full MERN + AI + Playwright project specification and documentation."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+      <a href="#" class="logo">
+        <span class="logo-icon">P2</span>
+        <span>Prompt2Test</span>
+      </a>
+      <div class="header-actions">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          ☰
+        </button>
+        <a
+          href="Prompt2Test-Project.zip"
+          class="btn btn-primary"
+          id="downloadProject"
+          download
+        >
+          <svg
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"
+            />
+          </svg>
+          <span>Download Project</span>
+        </a>
+        <a href="#section-20" class="btn btn-secondary">
+          <svg
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+            />
+          </svg>
+          <span>Project Guide</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- ========== SIDEBAR TOC ========== -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-title">Table of Contents</div>
+        <ul class="toc-list">
+          <li><a href="#section-1">1. Project Overview</a></li>
+          <li><a href="#section-2">2. Meaning of Every Term</a></li>
+          <li><a href="#section-3">3. Why This Project Exists</a></li>
+          <li><a href="#section-4">4. Functional Requirements</a></li>
+          <li><a href="#section-5">5. Technology Stack</a></li>
+          <li><a href="#section-6">6. System Architecture</a></li>
+          <li><a href="#section-7">7. Project Folder Structure</a></li>
+          <li><a href="#section-8">8. MongoDB Data Model &amp; ER</a></li>
+          <li><a href="#section-9">9. Frontend Requirements</a></li>
+          <li><a href="#section-10">10. Backend Requirements</a></li>
+          <li><a href="#section-11">11. AI Prompt-to-Test Pipeline</a></li>
+          <li><a href="#section-12">12. Playwright Test Execution</a></li>
+          <li><a href="#section-13">13. API Endpoints</a></li>
+          <li><a href="#section-14">14. Commands Explained</a></li>
+          <li><a href="#section-15">15. UI / UX &amp; Screens</a></li>
+          <li><a href="#section-16">16. Security &amp; Validation</a></li>
+          <li><a href="#section-17">17. Advantages &amp; Disadvantages</a></li>
+          <li><a href="#section-18">18. Testing Strategy</a></li>
+          <li><a href="#section-19">19. Deployment</a></li>
+          <li><a href="#section-20">20. Final Acceptance Checklist</a></li>
+        </ul>
+      </aside>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="main">
+        <!-- HERO -->
+        <div class="hero">
+          <h1>PROMPT2TEST</h1>
+          <p class="subtitle">Natural Language → Playwright Test Automation</p>
+          <p class="tagline">
+            Convert plain-English instructions into Playwright scripts. Full
+            MERN + AI + Playwright production-style application with complete
+            documentation, diagrams and source code.
+          </p>
+          <div class="hero-actions">
+            <a href="Prompt2Test-Project.zip" class="btn btn-primary" download>
+              ↓ Download Full Project ZIP
+            </a>
+            <a href="#section-1" class="btn btn-outline"
+              >Explore Specification</a
+            >
+            <a href="#section-9" class="btn btn-outline">Frontend Code</a>
+            <a href="#section-10" class="btn btn-outline">Backend Code</a>
+          </div>
+        </div>
+
+        <!-- ========== 1. PROJECT OVERVIEW ========== -->
+        <section id="section-1">
+          <div class="section-header">
+            <div class="section-icon">1</div>
+            <div>
+              <span class="section-num">Section 01</span>
+              <h2>Project Overview</h2>
+            </div>
+          </div>
+
+          <div class="card">
+            <p>
+              Build <strong>Prompt2Test</strong> as a production-style MERN web
+              application that converts plain-English instructions into
+              Playwright automation tests, stores generated tests and execution
+              results in MongoDB, and lets users review, copy, save and execute
+              tests from a professional dashboard.
+            </p>
+            <div class="callout callout-info">
+              <strong>Example:</strong> “Open the login page, enter the email,
+              enter the password, click Login, and verify the dashboard is
+              visible.” The backend sends a structured prompt to an AI model,
+              validates the generated Playwright code, saves it, and optionally
+              executes it.
+            </div>
+          </div>
+
+          <h3 class="mb-16">High-level flow</h3>
+          <div class="diagram">
+            <svg
+              width="680"
+              height="220"
+              viewBox="0 0 680 220"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- Generate flow -->
+              <rect
+                x="10"
+                y="20"
+                width="110"
+                height="40"
+                rx="8"
+                fill="#2563eb"
+              />
+              <text
+                x="65"
+                y="45"
+                text-anchor="middle"
+                fill="white"
+                font-size="13"
+                font-family="Inter,sans-serif"
+                font-weight="600"
+              >
+                USER
+              </text>
+              <path
+                d="M120 40 H150"
+                stroke="#64748b"
+                stroke-width="2"
+                marker-end="url(#arrow)"
+              />
+              <rect
+                x="150"
+                y="20"
+                width="110"
+                height="40"
+                rx="8"
+                fill="#1e40af"
+              />
+              <text
+                x="205"
+                y="45"
+                text-anchor="middle"
+                fill="white"
+                font-size="12"
+                font-family="Inter,sans-serif"
+                font-weight="600"
+              >
+                React UI
+              </text>
+              <path
+                d="M260 40 H290"
+                stroke="#64748b"
+                stroke-width="2"
+                marker-end="url(#arrow)"
+              />
+              <rect
+                x="290"
+                y="20"
+                width="110"
+                height="40"
+                rx="8"
+                fill="#0f172a"
+              />
+              <text
+                x="345"
+                y="45"
+                text-anchor="middle"
+                fill="white"
+                font-size="12"
+                font-family="Inter,sans-serif"
+                font-weight="600"
+              >
+                Express API
+              </text>
+              <path
+                d="M400 40 H430"
+                stroke="#64748b"
+                stroke-width="2"
+                marker-end="url(#arrow)"
+              />
+              <rect
+                x="430"
+                y="20"
+                width="100"
+                height="40"
+                rx="8"
+                fill="#0ea5e9"
+              />
+              <text
+                x="480"
+                y="45"
+                text-anchor="middle"
+                fill="white"
+                font-size="12"
+                font-family="Inter,sans-serif"
+                font-weight="600"
+              >
+                AI Service
+              </text>
+              <path
+                d="M530 40 H560"
+                stroke="#64748b"
+                stroke-width="2"
+                marker-end="url(#arrow)"
+              />
+              <rect
+                x="560"
+                y="20"
+                width="110"
+                height="40"
+                rx="8"
+                fill="#10b981"
+              />
+              <text
+                x="615"
+                y="45"
+                text-anchor="middle"
+                fill="white"
+                font-size="11"
+                font-family="Inter,sans-serif"
+                font-weight="600"
+              >
+                Playwright → DB
+              </text>
+
+              <!-- Run flow -->
+              <rect
+                x="10"
+                y="120"
+                width="110"
+                height="40"
+                rx="8"
+                fill="#2563eb"
+              />
+              <text
+                x="65"
+                y="145"
+                text-anchor="middle"
+                fill="white"
+                font-size="13"
+                font-family="Inter,sans-serif"
+                font-weight="600"
+              >
+                USER
+              </text>
+              <path
+                d="M120 140 H150"
+                stroke="#64748b"
+                stroke-width="2"
+                marker-end="url(#arrow)"
+              />
+              <rect
+                x="150"
+                y="120"
+                width="110"
+                height="40"
+                rx="8"
+                fill="#1e40af"
+              />
+              <text
+                x="205"
+                y="145"
+                text-anchor="middle"
+                fill="white"
+                font-size="12"
+                font-family="Inter,sans-serif"
+                font-weight="600"
+              >
+                Run Test
+              </text>
+              <path
+                d="M260 140 H290"
+                stroke="#64748b"
+                stroke-width="2"
+                marker-end="url(#arrow)"
+              />
+              <rect
+                x="290"
+                y="120"
+                width="110"
+                height="40"
+                rx="8"
+                fill="#0f172a"
+              />
+              <text
+                x="345"
+                y="145"
+                text-anchor="middle"
+                fill="white"
+                font-size="12"
+                font-family="Inter,sans-serif"
+                font-weight="600"
+              >
+                Express API
+              </text>
+              <path
+                d="M400 140 H430"
+                stroke="#64748b"
+                stroke-width="2"
+                marker-end="url(#arrow)"
+              />
+              <rect
+                x="430"
+                y="120"
+                width="110"
+                height="40"
+                rx="8"
+                fill="#7c3aed"
+              />
+              <text
+                x="485"
+                y="145"
+                text-anchor="middle"
+                fill="white"
+                font-size="12"
+                font-family="Inter,sans-serif"
+                font-weight="600"
+              >
+                Playwright
+              </text>
+              <path
+                d="M540 140 H560"
+                stroke="#64748b"
+                stroke-width="2"
+                marker-end="url(#arrow)"
+              />
+              <rect
+                x="560"
+                y="120"
+                width="110"
+                height="40"
+                rx="8"
+                fill="#10b981"
+              />
+              <text
+                x="615"
+                y="145"
+                text-anchor="middle"
+                fill="white"
+                font-size="11"
+                font-family="Inter,sans-serif"
+                font-weight="600"
+              >
+                Result → UI
+              </text>
+
+              <text
+                x="340"
+                y="95"
+                text-anchor="middle"
+                fill="#64748b"
+                font-size="12"
+                font-family="Inter,sans-serif"
+              >
+                Generate flow
+              </text>
+              <text
+                x="340"
+                y="195"
+                text-anchor="middle"
+                fill="#64748b"
+                font-size="12"
+                font-family="Inter,sans-serif"
+              >
+                Execute flow
+              </text>
+
+              <defs>
+                <marker
+                  id="arrow"
+                  markerWidth="8"
+                  markerHeight="8"
+                  refX="6"
+                  refY="3"
+                  orient="auto"
+                >
+                  <path d="M0,0 L6,3 L0,6 Z" fill="#64748b" />
+                </marker>
+              </defs>
+            </svg>
+            <p class="diagram-caption">
+              High-level data flow for generation and execution
+            </p>
+          </div>
+        </section>
+
+        <!-- ========== 2. TERMS ========== -->
+        <section id="section-2">
+          <div class="section-header">
+            <div class="section-icon">2</div>
+            <div>
+              <span class="section-num">Section 02</span>
+              <h2>Meaning of Every Project Term</h2>
+            </div>
+          </div>
+          <p class="mb-16 text-muted">
+            Each technical term is explained in simple language before the
+            related code appears.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Term</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>MERN</strong></td>
+                  <td>
+                    MongoDB, Express.js, React.js and Node.js used together for
+                    a full-stack JavaScript application.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>MongoDB</strong></td>
+                  <td>
+                    Document-oriented NoSQL database used to store prompts,
+                    generated tests and execution results.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Express.js</strong></td>
+                  <td>
+                    Node.js web framework used to create REST APIs and backend
+                    routes.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>React.js</strong></td>
+                  <td>
+                    Frontend library used to build the interactive Prompt2Test
+                    dashboard.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Node.js</strong></td>
+                  <td>
+                    JavaScript runtime used to run the backend outside the
+                    browser.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>API</strong></td>
+                  <td>
+                    Application Programming Interface — a defined way for
+                    software systems to communicate.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>REST API</strong></td>
+                  <td>
+                    HTTP-based API style using methods such as GET, POST, PUT
+                    and DELETE.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>AI / LLM</strong></td>
+                  <td>
+                    Language model that interprets natural language and produces
+                    structured code or text.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Prompt</strong></td>
+                  <td>Natural-language instruction given by the user.</td>
+                </tr>
+                <tr>
+                  <td><strong>Playwright</strong></td>
+                  <td>
+                    Browser automation and end-to-end testing framework for
+                    Chromium, Firefox and WebKit.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Test case</strong></td>
+                  <td>
+                    Repeatable actions and expected results used to verify
+                    software behavior.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Locator</strong></td>
+                  <td>Playwright mechanism for finding a page element.</td>
+                </tr>
+                <tr>
+                  <td><strong>Assertion</strong></td>
+                  <td>
+                    A check confirming that the application produced the
+                    expected result.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>End-to-end testing</strong></td>
+                  <td>
+                    Testing a complete user flow through the application from
+                    the browser perspective.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>CRUD</strong></td>
+                  <td>Create, Read, Update and Delete operations.</td>
+                </tr>
+                <tr>
+                  <td><strong>Middleware</strong></td>
+                  <td>
+                    Backend function that runs during request/response
+                    processing.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Environment variable</strong></td>
+                  <td>
+                    Configuration value kept outside source code, such as an API
+                    key or database URI.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>CORS</strong></td>
+                  <td>
+                    Browser security mechanism controlling cross-origin
+                    requests.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>JSON</strong></td>
+                  <td>
+                    Lightweight data format commonly used for API requests and
+                    responses.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>ER diagram</strong></td>
+                  <td>Diagram showing entities and their relationships.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== 3. WHY ========== -->
+        <section id="section-3">
+          <div class="section-header">
+            <div class="section-icon">3</div>
+            <div>
+              <span class="section-num">Section 03</span>
+              <h2>Why This Project Exists</h2>
+            </div>
+          </div>
+          <div class="card">
+            <p>
+              The project reduces repetitive manual browser-test coding and
+              gives non-expert users a natural-language interface for creating
+              test drafts.
+            </p>
+            <p class="mt-0" style="margin-top: 12px">
+              <strong>Use cases:</strong> QA teams can generate initial test
+              drafts; developers can reproduce flows quickly; learners can
+              understand how natural language maps to Playwright; teams can
+              maintain searchable test history.
+            </p>
+            <div class="callout callout-warning">
+              <strong>Important:</strong> AI-generated tests must be reviewed
+              before production use. The UI should show generated code
+              transparently.
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 4. FUNCTIONAL REQUIREMENTS ========== -->
+        <section id="section-4">
+          <div class="section-header">
+            <div class="section-icon">4</div>
+            <div>
+              <span class="section-num">Section 04</span>
+              <h2>Functional Requirements</h2>
+            </div>
+          </div>
+          <p class="mb-16">
+            Core features that must be implemented in the final project:
+          </p>
+          <div class="feature-grid">
+            <div class="feature-chip">Prompt editor</div>
+            <div class="feature-chip">Generate Playwright test</div>
+            <div class="feature-chip">Syntax-highlighted code</div>
+            <div class="feature-chip">Copy code</div>
+            <div class="feature-chip">Save test</div>
+            <div class="feature-chip">Test history</div>
+            <div class="feature-chip">Test details</div>
+            <div class="feature-chip">Run test</div>
+            <div class="feature-chip">PASS / FAIL result</div>
+            <div class="feature-chip">Execution duration</div>
+            <div class="feature-chip">Logs</div>
+            <div class="feature-chip">Delete</div>
+            <div class="feature-chip">Validation</div>
+            <div class="feature-chip">Loading / error states</div>
+            <div class="feature-chip">Responsive dashboard</div>
+          </div>
+        </section>
+
+        <!-- ========== 5. TECH STACK ========== -->
+        <section id="section-5">
+          <div class="section-header">
+            <div class="section-icon">5</div>
+            <div>
+              <span class="section-num">Section 05</span>
+              <h2>Technology Stack &amp; Better Options</h2>
+            </div>
+          </div>
+          <p class="mb-16">
+            Use MERN for the application and Playwright as the browser
+            automation engine. Keep the AI provider behind a service
+            abstraction.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Recommended</th>
+                  <th>Why</th>
+                  <th>Alternative</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Frontend</td>
+                  <td>React + Vite</td>
+                  <td>Fast component-based UI</td>
+                  <td>Next.js</td>
+                </tr>
+                <tr>
+                  <td>Backend</td>
+                  <td>Node + Express</td>
+                  <td>Simple REST API</td>
+                  <td>NestJS</td>
+                </tr>
+                <tr>
+                  <td>Database</td>
+                  <td>MongoDB</td>
+                  <td>Flexible JSON-like test documents</td>
+                  <td>PostgreSQL</td>
+                </tr>
+                <tr>
+                  <td>Automation</td>
+                  <td>Playwright</td>
+                  <td>Cross-browser automation</td>
+                  <td>Cypress / Selenium</td>
+                </tr>
+                <tr>
+                  <td>AI</td>
+                  <td>Provider service layer</td>
+                  <td>Easy provider replacement</td>
+                  <td>Local model / other API</td>
+                </tr>
+                <tr>
+                  <td>Styling</td>
+                  <td>CSS or Tailwind</td>
+                  <td>Responsive professional UI</td>
+                  <td>Bootstrap</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-info">
+            <strong>Better option rule:</strong> choose the simplest technology
+            that meets the requirement. Do not add complex infrastructure unless
+            the scope requires it.
+          </div>
+        </section>
+
+        <!-- ========== 6. ARCHITECTURE ========== -->
+        <section id="section-6">
+          <div class="section-header">
+            <div class="section-icon">6</div>
+            <div>
+              <span class="section-num">Section 06</span>
+              <h2>System Architecture &amp; Flow Charts</h2>
+            </div>
+          </div>
+
+          <h3>Architecture diagram</h3>
+          <div class="diagram">
+            <svg
+              width="640"
+              height="280"
+              viewBox="0 0 640 280"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- Client -->
+              <rect
+                x="220"
+                y="10"
+                width="200"
+                height="50"
+                rx="10"
+                fill="#2563eb"
+              />
+              <text
+                x="320"
+                y="40"
+                text-anchor="middle"
+                fill="white"
+                font-size="14"
+                font-weight="600"
+                font-family="Inter,sans-serif"
+              >
+                React Client / Dashboard
+              </text>
+
+              <!-- Arrow down -->
+              <line
+                x1="320"
+                y1="60"
+                x2="320"
+                y2="90"
+                stroke="#64748b"
+                stroke-width="2"
+              />
+              <text
+                x="340"
+                y="80"
+                fill="#64748b"
+                font-size="11"
+                font-family="Inter,sans-serif"
+              >
+                HTTP / JSON
+              </text>
+              <polygon points="315,90 325,90 320,100" fill="#64748b" />
+
+              <!-- API -->
+              <rect
+                x="220"
+                y="100"
+                width="200"
+                height="50"
+                rx="10"
+                fill="#0f172a"
+              />
+              <text
+                x="320"
+                y="130"
+                text-anchor="middle"
+                fill="white"
+                font-size="14"
+                font-weight="600"
+                font-family="Inter,sans-serif"
+              >
+                Express / Node REST API
+              </text>
+
+              <!-- Three branches -->
+              <line
+                x1="320"
+                y1="150"
+                x2="320"
+                y2="175"
+                stroke="#64748b"
+                stroke-width="2"
+              />
+              <line
+                x1="100"
+                y1="175"
+                x2="540"
+                y2="175"
+                stroke="#64748b"
+                stroke-width="2"
+              />
+              <line
+                x1="100"
+                y1="175"
+                x2="100"
+                y2="195"
+                stroke="#64748b"
+                stroke-width="2"
+              />
+              <line
+                x1="320"
+                y1="175"
+                x2="320"
+                y2="195"
+                stroke="#64748b"
+                stroke-width="2"
+              />
+              <line
+                x1="540"
+                y1="175"
+                x2="540"
+                y2="195"
+                stroke="#64748b"
+                stroke-width="2"
+              />
+
+              <!-- Three boxes -->
+              <rect
+                x="30"
+                y="195"
+                width="140"
+                height="50"
+                rx="10"
+                fill="#0ea5e9"
+              />
+              <text
+                x="100"
+                y="225"
+                text-anchor="middle"
+                fill="white"
+                font-size="13"
+                font-weight="600"
+                font-family="Inter,sans-serif"
+              >
+                AI Layer
+              </text>
+
+              <rect
+                x="250"
+                y="195"
+                width="140"
+                height="50"
+                rx="10"
+                fill="#10b981"
+              />
+              <text
+                x="320"
+                y="225"
+                text-anchor="middle"
+                fill="white"
+                font-size="13"
+                font-weight="600"
+                font-family="Inter,sans-serif"
+              >
+                MongoDB
+              </text>
+
+              <rect
+                x="470"
+                y="195"
+                width="140"
+                height="50"
+                rx="10"
+                fill="#7c3aed"
+              />
+              <text
+                x="540"
+                y="225"
+                text-anchor="middle"
+                fill="white"
+                font-size="13"
+                font-weight="600"
+                font-family="Inter,sans-serif"
+              >
+                Playwright
+              </text>
+            </svg>
+            <p class="diagram-caption">
+              System architecture — React client talks to Express API which
+              orchestrates AI, MongoDB and Playwright
+            </p>
+          </div>
+
+          <h3 style="margin-top: 28px">Prompt → Test flow</h3>
+          <ol class="flow-steps">
+            <li>User writes natural-language instruction</li>
+            <li>React sends <code>POST /api/tests/generate</code></li>
+            <li>Express validates and builds the AI request</li>
+            <li>AI service returns structured Playwright code</li>
+            <li>Backend validates and saves the result</li>
+            <li>React displays code and metadata</li>
+            <li>User clicks Run Test</li>
+            <li>Controlled Playwright runner executes</li>
+            <li>Result, logs and duration are persisted</li>
+            <li>React displays PASS / FAIL</li>
+          </ol>
+        </section>
+
+        <!-- ========== 7. FOLDER STRUCTURE ========== -->
+        <section id="section-7">
+          <div class="section-header">
+            <div class="section-icon">7</div>
+            <div>
+              <span class="section-num">Section 07</span>
+              <h2>Project Folder Structure</h2>
+            </div>
+          </div>
+          <p class="mb-16">
+            Clean separation between frontend, backend, automation and shared
+            documentation.
+          </p>
+          <div class="folder-tree">
+            prompt2test/ ├── client/ │ ├── src/ │ │ ├── components/ │ │ ├──
+            pages/ │ │ ├── services/ │ │ ├── hooks/ │ │ ├── styles/ │ │ ├──
+            App.jsx │ │ └── main.jsx │ └── package.json ├── server/ │ ├──
+            config/ │ ├── controllers/ │ ├── middleware/ │ ├── models/ │ ├──
+            routes/ │ ├── services/ │ │ ├── aiService.js │ │ └──
+            playwrightService.js │ ├── utils/ │ └── server.js ├── tests/ │ └──
+            generated/ ├── .env ├── .gitignore ├── package.json └── README.md
+          </div>
+          <div class="card" style="margin-top: 20px">
+            <h3>Why each folder exists</h3>
+            <ul style="padding-left: 20px; font-size: 0.92rem">
+              <li>
+                <strong>client/</strong> — React + Vite frontend. Components,
+                pages and API service live here.
+              </li>
+              <li>
+                <strong>server/</strong> — Express API, models, controllers and
+                service layer (AI + Playwright).
+              </li>
+              <li>
+                <strong>server/services/aiService.js</strong> — Abstraction over
+                the LLM provider.
+              </li>
+              <li>
+                <strong>server/services/playwrightService.js</strong> —
+                Controlled execution of generated tests.
+              </li>
+              <li>
+                <strong>tests/generated/</strong> — Optional disk location for
+                generated test files.
+              </li>
+              <li>
+                <strong>.env</strong> — Secrets and environment-specific
+                configuration (never committed).
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ========== 8. DATA MODEL ========== -->
+        <section id="section-8">
+          <div class="section-header">
+            <div class="section-icon">8</div>
+            <div>
+              <span class="section-num">Section 08</span>
+              <h2>MongoDB Data Model &amp; ER Diagram</h2>
+            </div>
+          </div>
+          <p class="mb-16">
+            Use MongoDB collections with clear schemas, timestamps and useful
+            indexes.
+          </p>
+
+          <div class="two-col">
+            <div class="card">
+              <h3>Test collection</h3>
+              <pre
+                style="
+                  font-size: 0.8rem;
+                  background: #0f172a;
+                  color: #e2e8f0;
+                  padding: 14px;
+                  border-radius: 8px;
+                  overflow-x: auto;
+                "
+              >
+{
+  _id,
+  name,
+  prompt,
+  generatedCode,
+  targetUrl,
+  status,          // generated | passed | failed
+  lastRunAt,
+  executionTime,
+  logs,
+  createdAt,
+  updatedAt
+}</pre
+              >
+            </div>
+            <div class="card">
+              <h3>Execution collection</h3>
+              <pre
+                style="
+                  font-size: 0.8rem;
+                  background: #0f172a;
+                  color: #e2e8f0;
+                  padding: 14px;
+                  border-radius: 8px;
+                  overflow-x: auto;
+                "
+              >
+{
+  _id,
+  testId,          // ref → Test
+  status,          // passed | failed
+  duration,
+  logs,
+  errorMessage,
+  createdAt
+}</pre
+              >
+            </div>
+          </div>
+
+          <h3 style="margin-top: 24px">ER-style relationship</h3>
+          <div class="diagram">
+            <svg
+              width="560"
+              height="220"
+              viewBox="0 0 560 220"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                x="20"
+                y="30"
+                width="200"
+                height="160"
+                rx="12"
+                fill="#0f172a"
+                stroke="#334155"
+                stroke-width="2"
+              />
+              <text
+                x="120"
+                y="55"
+                text-anchor="middle"
+                fill="#94a3b8"
+                font-size="12"
+                font-weight="600"
+                font-family="Inter,sans-serif"
+              >
+                TEST
+              </text>
+              <line x1="40" y1="65" x2="200" y2="65" stroke="#334155" />
+              <text
+                x="40"
+                y="85"
+                fill="#e2e8f0"
+                font-size="12"
+                font-family="JetBrains Mono,monospace"
+              >
+                _id
+              </text>
+              <text
+                x="40"
+                y="105"
+                fill="#e2e8f0"
+                font-size="12"
+                font-family="JetBrains Mono,monospace"
+              >
+                name
+              </text>
+              <text
+                x="40"
+                y="125"
+                fill="#e2e8f0"
+                font-size="12"
+                font-family="JetBrains Mono,monospace"
+              >
+                prompt
+              </text>
+              <text
+                x="40"
+                y="145"
+                fill="#e2e8f0"
+                font-size="12"
+                font-family="JetBrains Mono,monospace"
+              >
+                generatedCode
+              </text>
+              <text
+                x="40"
+                y="165"
+                fill="#e2e8f0"
+                font-size="12"
+                font-family="JetBrains Mono,monospace"
+              >
+                status · logs
+              </text>
+
+              <text
+                x="280"
+                y="110"
+                text-anchor="middle"
+                fill="#2563eb"
+                font-size="14"
+                font-weight="700"
+                font-family="Inter,sans-serif"
+              >
+                1 ──── N
+              </text>
+              <line
+                x1="220"
+                y1="110"
+                x2="340"
+                y2="110"
+                stroke="#2563eb"
+                stroke-width="2"
+              />
+
+              <rect
+                x="340"
+                y="30"
+                width="200"
+                height="160"
+                rx="12"
+                fill="#0f172a"
+                stroke="#334155"
+                stroke-width="2"
+              />
+              <text
+                x="440"
+                y="55"
+                text-anchor="middle"
+                fill="#94a3b8"
+                font-size="12"
+                font-weight="600"
+                font-family="Inter,sans-serif"
+              >
+                EXECUTION
+              </text>
+              <line x1="360" y1="65" x2="520" y2="65" stroke="#334155" />
+              <text
+                x="360"
+                y="85"
+                fill="#e2e8f0"
+                font-size="12"
+                font-family="JetBrains Mono,monospace"
+              >
+                _id
+              </text>
+              <text
+                x="360"
+                y="105"
+                fill="#e2e8f0"
+                font-size="12"
+                font-family="JetBrains Mono,monospace"
+              >
+                testId (FK)
+              </text>
+              <text
+                x="360"
+                y="125"
+                fill="#e2e8f0"
+                font-size="12"
+                font-family="JetBrains Mono,monospace"
+              >
+                status
+              </text>
+              <text
+                x="360"
+                y="145"
+                fill="#e2e8f0"
+                font-size="12"
+                font-family="JetBrains Mono,monospace"
+              >
+                duration · logs
+              </text>
+              <text
+                x="360"
+                y="165"
+                fill="#e2e8f0"
+                font-size="12"
+                font-family="JetBrains Mono,monospace"
+              >
+                errorMessage
+              </text>
+            </svg>
+            <p class="diagram-caption">One Test can have many Executions</p>
+          </div>
+        </section>
+
+        <!-- ========== 9. FRONTEND ========== -->
+        <section id="section-9">
+          <div class="section-header">
+            <div class="section-icon">9</div>
+            <div>
+              <span class="section-num">Section 09</span>
+              <h2>Frontend Requirements &amp; Code</h2>
+            </div>
+          </div>
+          <p class="mb-16">
+            Build a polished React dashboard. Required screens:
+            <strong>Dashboard</strong>, <strong>Generate Test</strong>,
+            <strong>Test History</strong>,
+            <strong>Test Details / Run Result</strong> and
+            <strong>Settings / About</strong>. Use responsive layouts for
+            mobile, tablet and desktop.
+          </p>
+
+          <div class="code-panel" id="frontend-api">
+            <div class="code-panel-header">
+              <span class="filename">client/src/services/api.js</span>
+              <div class="actions">
+                <button class="copy-btn">Copy</button>
+                <button class="toggle-code-btn">Hide Code</button>
+              </div>
+            </div>
+            <pre><code>import axios from "axios";
+
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+});
+
+export const generateTest = (payload) =>
+  api.post("/tests/generate", payload);
+
+export const getTests = () => api.get("/tests");
+
+export const getTest = (id) => api.get(`/tests/${id}`);
+
+export const runTest = (id) =>
+  api.post(`/tests/${id}/run`);
+
+export const deleteTest = (id) =>
+  api.delete(`/tests/${id}`);
+
+export default api;</code></pre>
+          </div>
+
+          <div class="code-panel" id="frontend-generate">
+            <div class="code-panel-header">
+              <span class="filename">client/src/pages/GenerateTest.jsx</span>
+              <div class="actions">
+                <button class="copy-btn">Copy</button>
+                <button class="toggle-code-btn">Hide Code</button>
+              </div>
+            </div>
+            <pre><code>import { useState } from "react";
+import { generateTest } from "../services/api";
+
+export default function GenerateTest() {
+  const [prompt, setPrompt] = useState("");
+  const [targetUrl, setTargetUrl] = useState("");
+  const [code, setCode] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleGenerate() {
+    if (!prompt.trim()) {
+      setError("Please enter a natural-language prompt.");
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      const { data } = await generateTest({ prompt, targetUrl });
+      setCode(data.generatedCode || data.code);
+    } catch (err) {
+      setError(err.response?.data?.message || "Generation failed");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    &lt;main className="generate-page"&gt;
+      &lt;h1&gt;Natural Language → Playwright&lt;/h1&gt;
+      &lt;textarea
+        value={prompt}
+        onChange={(e) =&gt; setPrompt(e.target.value)}
+        placeholder="Describe the test in plain English..."
+        rows={5}
+      /&gt;
+      &lt;input
+        type="url"
+        value={targetUrl}
+        onChange={(e) =&gt; setTargetUrl(e.target.value)}
+        placeholder="Optional target URL (e.g. https://example.com)"
+      /&gt;
+      &lt;button onClick={handleGenerate} disabled={loading}&gt;
+        {loading ? "Generating..." : "Generate Test"}
+      &lt;/button&gt;
+      {error &amp;&amp; &lt;p className="error"&gt;{error}&lt;/p&gt;}
+      {code &amp;&amp; (
+        &lt;pre className="code-preview"&gt;{code}&lt;/pre&gt;
+      )}
+    &lt;/main&gt;
+  );
+}</code></pre>
+          </div>
+
+          <div class="callout callout-info">
+            Additional recommended components: <code>TestHistory.jsx</code>,
+            <code>TestDetail.jsx</code>, <code>Dashboard.jsx</code>, a shared
+            <code>CodeBlock</code> with syntax highlighting (e.g. Prism or
+            highlight.js), and a responsive layout shell with sidebar
+            navigation.
+          </div>
+        </section>
+
+        <!-- ========== 10. BACKEND ========== -->
+        <section id="section-10">
+          <div class="section-header">
+            <div class="section-icon">10</div>
+            <div>
+              <span class="section-num">Section 10</span>
+              <h2>Backend Requirements &amp; Code</h2>
+            </div>
+          </div>
+          <p class="mb-16">
+            Express must expose REST APIs, validate input, handle errors
+            consistently and delegate AI / Playwright work to service modules.
+          </p>
+
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span class="filename">server/server.js</span>
+              <div class="actions">
+                <button class="copy-btn">Copy</button>
+                <button class="toggle-code-btn">Hide Code</button>
+              </div>
+            </div>
+            <pre><code>import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import mongoose from "mongoose";
+import testRoutes from "./routes/testRoutes.js";
+
+dotenv.config();
+
+const app = express();
+app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
+app.use(express.json({ limit: "1mb" }));
+app.use("/api/tests", testRoutes);
+
+// Central error handler
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || "Internal server error"
+  });
+});
+
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => {
+    const port = process.env.PORT || 5000;
+    app.listen(port, () => console.log(`Server running on port ${port}`));
+  })
+  .catch((error) => {
+    console.error("MongoDB connection failed", error);
+    process.exit(1);
+  });</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span class="filename">server/models/Test.js</span>
+              <div class="actions">
+                <button class="copy-btn">Copy</button>
+                <button class="toggle-code-btn">Hide Code</button>
+              </div>
+            </div>
+            <pre><code>import mongoose from "mongoose";
+
+const testSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    prompt: { type: String, required: true },
+    generatedCode: { type: String, required: true },
+    targetUrl: { type: String },
+    status: {
+      type: String,
+      enum: ["generated", "passed", "failed"],
+      default: "generated"
+    },
+    lastRunAt: Date,
+    executionTime: Number,
+    logs: [String]
+  },
+  { timestamps: true }
+);
+
+testSchema.index({ status: 1, createdAt: -1 });
+
+export default mongoose.model("Test", testSchema);</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span class="filename">server/routes/testRoutes.js</span>
+              <div class="actions">
+                <button class="copy-btn">Copy</button>
+                <button class="toggle-code-btn">Hide Code</button>
+              </div>
+            </div>
+            <pre><code>import { Router } from "express";
+import {
+  generateTest,
+  listTests,
+  getTest,
+  runTest,
+  deleteTest
+} from "../controllers/testController.js";
+
+const router = Router();
+
+router.post("/generate", generateTest);
+router.get("/", listTests);
+router.get("/:id", getTest);
+router.post("/:id/run", runTest);
+router.delete("/:id", deleteTest);
+
+export default router;</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span class="filename"
+                >server/controllers/testController.js (core logic)</span
+              >
+              <div class="actions">
+                <button class="copy-btn">Copy</button>
+                <button class="toggle-code-btn">Hide Code</button>
+              </div>
+            </div>
+            <pre><code>import Test from "../models/Test.js";
+import { generatePlaywrightTest } from "../services/aiService.js";
+import { executeTest } from "../services/playwrightService.js";
+
+export async function generateTest(req, res, next) {
+  try {
+    const { prompt, targetUrl } = req.body;
+    if (!prompt || prompt.trim().length &lt; 10) {
+      return res.status(400).json({ success: false, message: "Prompt too short" });
+    }
+
+    const result = await generatePlaywrightTest(prompt, targetUrl);
+
+    const test = await Test.create({
+      name: result.name || "Generated Test",
+      prompt,
+      generatedCode: result.code,
+      targetUrl: result.targetUrl || targetUrl,
+      status: "generated"
+    });
+
+    res.status(201).json({ success: true, data: test });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function listTests(req, res, next) {
+  try {
+    const { status, page = 1, limit = 20 } = req.query;
+    const filter = status ? { status } : {};
+    const tests = await Test.find(filter)
+      .sort({ createdAt: -1 })
+      .skip((page - 1) * limit)
+      .limit(Number(limit));
+    res.json({ success: true, data: tests });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function runTest(req, res, next) {
+  try {
+    const test = await Test.findById(req.params.id);
+    if (!test) return res.status(404).json({ success: false, message: "Not found" });
+
+    const result = await executeTest(test.generatedCode, test.targetUrl);
+
+    test.status = result.status;
+    test.lastRunAt = new Date();
+    test.executionTime = result.duration;
+    test.logs = result.logs;
+    await test.save();
+
+    res.json({ success: true, data: { test, result } });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function getTest(req, res, next) {
+  try {
+    const test = await Test.findById(req.params.id);
+    if (!test) return res.status(404).json({ success: false, message: "Not found" });
+    res.json({ success: true, data: test });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function deleteTest(req, res, next) {
+  try {
+    await Test.findByIdAndDelete(req.params.id);
+    res.json({ success: true, message: "Deleted" });
+  } catch (err) {
+    next(err);
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <!-- ========== 11. AI PIPELINE ========== -->
+        <section id="section-11">
+          <div class="section-header">
+            <div class="section-icon">11</div>
+            <div>
+              <span class="section-num">Section 11</span>
+              <h2>AI Prompt-to-Test Pipeline</h2>
+            </div>
+          </div>
+          <p class="mb-16">
+            Use a strict system instruction and validate the model output. Keep
+            the provider behind a service abstraction.
+          </p>
+
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span class="filename">server/services/aiService.js</span>
+              <div class="actions">
+                <button class="copy-btn">Copy</button>
+                <button class="toggle-code-btn">Hide Code</button>
+              </div>
+            </div>
+            <pre><code>/**
+ * AI Service — abstraction over the LLM provider.
+ * Replace the callLLM implementation with OpenAI, Anthropic, local model, etc.
+ */
+export async function generatePlaywrightTest(userPrompt, targetUrl = "") {
+  const systemInstruction = `
+You generate Playwright tests in JavaScript.
+Return ONLY valid JavaScript code (no markdown fences).
+Prefer role, label and text locators.
+Use async/await and meaningful assertions (expect).
+Avoid arbitrary timeouts; use Playwright auto-waiting.
+Never include secrets or hard-coded credentials.
+Keep the test deterministic and focused.
+If a target URL is provided, start with page.goto(targetUrl).
+`;
+
+  // --- Call your configured LLM here ---
+  // const raw = await callLLM({ system: systemInstruction, user: userPrompt });
+  // const code = sanitizeAndValidate(raw);
+
+  // Placeholder return for scaffolding (replace with real LLM call)
+  const code = `
+import { test, expect } from '@playwright/test';
+
+test('generated from natural language', async ({ page }) => {
+  ${targetUrl ? `await page.goto('${targetUrl}');` : "// navigate as described"}
+  // Generated steps based on: ${userPrompt.slice(0, 80)}...
+  // await page.getByRole('button', { name: 'Login' }).click();
+  // await expect(page.getByText('Dashboard')).toBeVisible();
+});
+`.trim();
+
+  return {
+    name: "Generated Test",
+    code,
+    targetUrl: targetUrl || "https://example.com"
+  };
+}
+
+function sanitizeAndValidate(rawCode) {
+  // Strip markdown fences if present
+  let code = rawCode.replace(/^```(?:js|javascript)?\n?/i, "").replace(/\n?```$/i, "").trim();
+  // Basic safety checks
+  if (/process\.env|require\(['"]fs|child_process|eval\(/i.test(code)) {
+    throw new Error("Generated code contains disallowed patterns");
+  }
+  return code;
+}</code></pre>
+          </div>
+
+          <div class="callout callout-danger">
+            <strong>Safety:</strong> Generated code is untrusted. Restrict
+            target domains, isolate execution, limit runtime, disable access to
+            secrets and never expose server environment variables to generated
+            tests.
+          </div>
+        </section>
+
+        <!-- ========== 12. PLAYWRIGHT EXECUTION ========== -->
+        <section id="section-12">
+          <div class="section-header">
+            <div class="section-icon">12</div>
+            <div>
+              <span class="section-num">Section 12</span>
+              <h2>Playwright Test Execution</h2>
+            </div>
+          </div>
+          <p class="mb-16">
+            Run Playwright in a controlled environment. For serious deployments,
+            isolate browser execution from the main API process (worker /
+            container).
+          </p>
+
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span class="filename">server/services/playwrightService.js</span>
+              <div class="actions">
+                <button class="copy-btn">Copy</button>
+                <button class="toggle-code-btn">Hide Code</button>
+              </div>
+            </div>
+            <pre><code>import { chromium } from "playwright";
+import { writeFile, unlink } from "fs/promises";
+import { join } from "path";
+import { tmpdir } from "os";
+import { spawn } from "child_process";
+
+/**
+ * Execute generated Playwright code in a controlled way.
+ * Production recommendation: write the test to a temporary file and run
+ * via `npx playwright test` inside a sandboxed worker / container.
+ * Never use eval() or new Function() on arbitrary AI output in production.
+ */
+export async function executeTest(testCode, targetUrl = "") {
+  const start = Date.now();
+  const logs = [];
+
+  // --- Safer approach: write temp test file and run Playwright CLI ---
+  const tmpFile = join(tmpdir(), `p2t-${Date.now()}.spec.js`);
+
+  try {
+    // Wrap user code in a minimal test if needed
+    const fullCode = testCode.includes("test(")
+      ? testCode
+      : `
+import { test, expect } from '@playwright/test';
+test('generated', async ({ page }) => {
+  ${testCode}
+});
+`;
+
+    await writeFile(tmpFile, fullCode, "utf8");
+
+    // In a real system you would spawn:
+    // npx playwright test tmpFile --reporter=json
+    // and parse the result. Below is a simplified illustration.
+
+    const browser = await chromium.launch({ headless: true });
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
+    // Very limited demo execution path (replace with proper runner)
+    if (targetUrl) {
+      await page.goto(targetUrl, { timeout: 15000 });
+      logs.push(`Navigated to ${targetUrl}`);
+    }
+    logs.push("Test execution completed (demo runner)");
+
+    await browser.close();
+
+    return {
+      status: "passed",
+      duration: Date.now() - start,
+      logs
+    };
+  } catch (error) {
+    return {
+      status: "failed",
+      duration: Date.now() - start,
+      logs: [...logs, error.message],
+      errorMessage: error.message
+    };
+  } finally {
+    try { await unlink(tmpFile); } catch {}
+  }
+}</code></pre>
+          </div>
+
+          <div class="callout callout-warning">
+            <strong>Security boundary:</strong> Do not use unsafe
+            <code>eval</code> / <code>new Function</code> on arbitrary AI
+            output. Prefer writing the generated test to an isolated temporary
+            file and executing it via the official Playwright test runner inside
+            a resource-limited container or worker process.
+          </div>
+        </section>
+
+        <!-- ========== 13. API ENDPOINTS ========== -->
+        <section id="section-13">
+          <div class="section-header">
+            <div class="section-icon">13</div>
+            <div>
+              <span class="section-num">Section 13</span>
+              <h2>API Endpoints</h2>
+            </div>
+          </div>
+          <p class="mb-16">
+            Document request bodies, response bodies, validation rules and HTTP
+            errors for every endpoint.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Endpoint</th>
+                  <th>Purpose</th>
+                  <th>Input</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge">POST</span></td>
+                  <td><code>/api/tests/generate</code></td>
+                  <td>Generate test from natural language</td>
+                  <td><code>{ prompt, targetUrl? }</code></td>
+                </tr>
+                <tr>
+                  <td><span class="badge">GET</span></td>
+                  <td><code>/api/tests</code></td>
+                  <td>List test history</td>
+                  <td><code>page, limit, status</code></td>
+                </tr>
+                <tr>
+                  <td><span class="badge">GET</span></td>
+                  <td><code>/api/tests/:id</code></td>
+                  <td>Get one test</td>
+                  <td><code>id</code></td>
+                </tr>
+                <tr>
+                  <td><span class="badge">POST</span></td>
+                  <td><code>/api/tests/:id/run</code></td>
+                  <td>Execute a saved test</td>
+                  <td><code>id</code></td>
+                </tr>
+                <tr>
+                  <td><span class="badge">DELETE</span></td>
+                  <td><code>/api/tests/:id</code></td>
+                  <td>Delete a test</td>
+                  <td><code>id</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== 14. COMMANDS ========== -->
+        <section id="section-14">
+          <div class="section-header">
+            <div class="section-icon">14</div>
+            <div>
+              <span class="section-num">Section 14</span>
+              <h2>Commands: Meaning &amp; Why We Use Them</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Command</th>
+                  <th>Meaning / Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <code
+                      >npm create vite@latest client -- --template react</code
+                    >
+                  </td>
+                  <td>Creates the React + Vite frontend scaffold.</td>
+                </tr>
+                <tr>
+                  <td><code>npm install</code></td>
+                  <td>Installs dependencies listed in package.json.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>npm install express mongoose cors dotenv axios</code>
+                  </td>
+                  <td>
+                    Installs backend, database, config and HTTP client packages.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm install -D nodemon</code></td>
+                  <td>Auto-restarts the Node server during development.</td>
+                </tr>
+                <tr>
+                  <td><code>npm install playwright</code></td>
+                  <td>Installs the Playwright library.</td>
+                </tr>
+                <tr>
+                  <td><code>npx playwright install</code></td>
+                  <td>Downloads browser binaries required by Playwright.</td>
+                </tr>
+                <tr>
+                  <td><code>npm run dev</code></td>
+                  <td>
+                    Starts the development script defined in package.json.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>node server.js</code></td>
+                  <td>Runs the backend directly with Node.</td>
+                </tr>
+                <tr>
+                  <td><code>git init</code></td>
+                  <td>Initializes a local Git repository.</td>
+                </tr>
+                <tr>
+                  <td><code>git add .</code></td>
+                  <td>Stages project files for commit.</td>
+                </tr>
+                <tr>
+                  <td><code>git commit -m "Initial Prompt2Test"</code></td>
+                  <td>Creates a versioned checkpoint.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== 15. UI / UX ========== -->
+        <section id="section-15">
+          <div class="section-header">
+            <div class="section-icon">15</div>
+            <div>
+              <span class="section-num">Section 15</span>
+              <h2>UI / UX &amp; Output Screens</h2>
+            </div>
+          </div>
+          <p class="mb-16">
+            The final application must be visually attractive and professional.
+            Use a modern navy / blue palette, white cards, subtle borders,
+            strong typography, code blocks, sticky navigation, responsive grid,
+            accessible contrast and clear loading / error states.
+          </p>
+
+          <h3>Required output visuals (concept)</h3>
+          <div class="feature-grid">
+            <div class="feature-chip">Hero / cover</div>
+            <div class="feature-chip">Architecture diagram</div>
+            <div class="feature-chip">User flow chart</div>
+            <div class="feature-chip">Prompt → Code visual</div>
+            <div class="feature-chip">MongoDB ER diagram</div>
+            <div class="feature-chip">Dashboard mockup</div>
+            <div class="feature-chip">Generate Test screen</div>
+            <div class="feature-chip">PASS result screen</div>
+            <div class="feature-chip">FAIL result screen</div>
+            <div class="feature-chip">Folder structure</div>
+          </div>
+
+          <div class="two-col" style="margin-top: 24px">
+            <div class="screen-mock">
+              <div class="mock-label">Generate Test screen</div>
+              <div class="mock-box">
+                Textarea for natural-language prompt<br />
+                Generate button → syntax-highlighted Playwright code<br />
+                Copy / Save actions
+              </div>
+            </div>
+            <div class="screen-mock">
+              <div class="mock-label">PASS / FAIL result</div>
+              <div class="mock-box">
+                <span class="badge badge-success">PASSED</span> or
+                <span class="badge badge-danger">FAILED</span><br />
+                Duration · Logs · Re-run button
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 16. SECURITY ========== -->
+        <section id="section-16">
+          <div class="section-header">
+            <div class="section-icon">16</div>
+            <div>
+              <span class="section-num">Section 16</span>
+              <h2>Security, Validation &amp; Error Handling</h2>
+            </div>
+          </div>
+          <div class="card">
+            <p class="mb-8">
+              <strong
+                >Treat AI output, user prompts and target URLs as untrusted
+                input.</strong
+              >
+            </p>
+            <ul style="padding-left: 20px; font-size: 0.92rem">
+              <li>Validate prompt length</li>
+              <li>Never expose API keys in React</li>
+              <li>Store secrets in server environment variables</li>
+              <li>Restrict allowed target domains</li>
+              <li>Do not execute arbitrary AI code in the API process</li>
+              <li>Use sandboxed workers / containers</li>
+              <li>Set execution timeouts</li>
+              <li>Never persist passwords</li>
+              <li>Use a production CORS allowlist</li>
+              <li>Centralize errors</li>
+              <li>Rate-limit generation and execution</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ========== 17. ADVANTAGES ========== -->
+        <section id="section-17">
+          <div class="section-header">
+            <div class="section-icon">17</div>
+            <div>
+              <span class="section-num">Section 17</span>
+              <h2>Advantages &amp; Disadvantages</h2>
+            </div>
+          </div>
+          <div class="pros-cons">
+            <div class="pros">
+              <h4>✅ Advantages</h4>
+              <ul>
+                <li>Faster creation of test drafts</li>
+                <li>Natural-language interface</li>
+                <li>Central test history</li>
+                <li>Reusable MERN architecture</li>
+                <li>Cross-browser Playwright support</li>
+                <li>Easy to extend with analytics</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h4>⚠️ Disadvantages</h4>
+              <ul>
+                <li>AI can generate incorrect selectors / assertions</li>
+                <li>Generated-code execution needs strong isolation</li>
+                <li>LLM cost and latency may apply</li>
+                <li>More moving parts than a simple Playwright repo</li>
+                <li>Browser tests can become flaky when UIs change</li>
+                <li>Security / governance matter at scale</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout callout-info" style="margin-top: 16px">
+            Better option depends on scope: a small team may prefer direct
+            Playwright tests; teams needing natural-language generation,
+            centralized history and execution can benefit from Prompt2Test.
+          </div>
+        </section>
+
+        <!-- ========== 18. TESTING STRATEGY ========== -->
+        <section id="section-18">
+          <div class="section-header">
+            <div class="section-icon">18</div>
+            <div>
+              <span class="section-num">Section 18</span>
+              <h2>Testing Strategy</h2>
+            </div>
+          </div>
+          <div class="card">
+            <p>
+              The project itself must be tested at unit, API, integration and
+              end-to-end levels.
+            </p>
+            <ul style="padding-left: 20px; margin: 12px 0; font-size: 0.92rem">
+              <li>
+                <strong>Frontend:</strong> empty prompts, loading states, API
+                failures, responsive layout, clipboard.
+              </li>
+              <li>
+                <strong>Backend:</strong> schemas, database failures, AI
+                failures and timeouts.
+              </li>
+              <li>
+                <strong>Playwright:</strong> test the Prompt2Test journey
+                itself.
+              </li>
+              <li>
+                <strong>Security:</strong> verify secrets are not returned and
+                generated code cannot escape the execution boundary.
+              </li>
+            </ul>
+          </div>
+
+          <h3>Acceptance test</h3>
+          <ol class="flow-steps">
+            <li>Open Prompt2Test.</li>
+            <li>Enter a valid natural-language login flow.</li>
+            <li>Click Generate Test.</li>
+            <li>Verify Playwright code appears.</li>
+            <li>Save the test.</li>
+            <li>Open Test History.</li>
+            <li>Run the saved test.</li>
+            <li>Verify PASS / FAIL and execution details.</li>
+            <li>Refresh the page.</li>
+            <li>Verify the saved data remains available.</li>
+          </ol>
+        </section>
+
+        <!-- ========== 19. DEPLOYMENT ========== -->
+        <section id="section-19">
+          <div class="section-header">
+            <div class="section-icon">19</div>
+            <div>
+              <span class="section-num">Section 19</span>
+              <h2>Deployment</h2>
+            </div>
+          </div>
+          <p class="mb-16">
+            Document local development first, then production deployment. Keep
+            environment-specific configuration separate.
+          </p>
+
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span class="filename"
+                >.env (example — never commit real secrets)</span
+              >
+              <div class="actions">
+                <button class="copy-btn">Copy</button>
+              </div>
+            </div>
+            <pre><code># Server
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+AI_API_KEY=your_server_side_ai_key
+CLIENT_URL=http://localhost:5173
+ALLOWED_TEST_DOMAINS=example.com,yourapp.com
+
+# Client (.env in client/)
+VITE_API_URL=http://localhost:5000/api</code></pre>
+          </div>
+
+          <div class="callout callout-success">
+            <strong>Production checklist:</strong> HTTPS, secure headers, CORS
+            allowlist, authentication if required, rate limiting, monitoring,
+            isolated Playwright workers, backups, secret management, resource
+            limits and domain restrictions.
+          </div>
+        </section>
+
+        <!-- ========== 20. CHECKLIST ========== -->
+        <section id="section-20">
+          <div class="section-header">
+            <div class="section-icon">20</div>
+            <div>
+              <span class="section-num">Section 20</span>
+              <h2>Final Acceptance Checklist</h2>
+            </div>
+          </div>
+          <div class="card">
+            <p class="mb-16">
+              Do not consider the project complete until every item below is
+              satisfied.
+            </p>
+            <ul class="checklist">
+              <li>Professional responsive React UI is complete.</li>
+              <li>Express backend is connected to MongoDB.</li>
+              <li>Natural-language prompt can generate Playwright code.</li>
+              <li>Generated code is displayed clearly.</li>
+              <li>Tests can be saved and retrieved.</li>
+              <li>Playwright execution is implemented.</li>
+              <li>Execution results show PASS / FAIL, duration and logs.</li>
+              <li>Required API routes work.</li>
+              <li>Every command has a meaning and reason.</li>
+              <li>Every important project term is explained.</li>
+              <li>Folder structure is documented.</li>
+              <li>MongoDB schema and ER diagram are included.</li>
+              <li>Architecture and flow charts are included.</li>
+              <li>Output diagrams / mockups / images are included.</li>
+              <li>Advantages, disadvantages and alternatives are explained.</li>
+              <li>Security boundaries are documented.</li>
+              <li>Error / loading / empty states are implemented.</li>
+              <li>Responsive behavior works on mobile / tablet / desktop.</li>
+              <li>README contains complete setup instructions.</li>
+              <li>No API key or secret is hard-coded in frontend source.</li>
+            </ul>
+          </div>
+
+          <div class="callout callout-info" style="margin-top: 24px">
+            <strong>Final instruction:</strong> Build the complete Prompt2Test
+            project as specified. Analyze the architecture and requirements,
+            then create the full frontend, backend, MongoDB models, AI
+            integration layer, Playwright execution layer, API routes,
+            responsive UI, diagrams and documentation. Explain every important
+            file, command and technology in simple language. Make the resulting
+            UI professional, responsive and production-minded.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <p>
+        <strong>Prompt2Test</strong> — Natural Language → Playwright Test
+        Automation
+      </p>
+      <p style="margin-top: 6px">
+        MERN + AI + Playwright • Complete project specification
+      </p>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
